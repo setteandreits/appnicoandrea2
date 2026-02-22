@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Manager - Premium Night Events Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Montserrat:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- PARTICLES -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🎵 NEON NIGHTS</div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#events" class="nav-link">Eventi</a>
+            <a href="#categories" class="nav-link">Categorie</a>
+            <a href="#contact" class="nav-link">Contatti</a>
+            <button class="nav-button" onclick="openAuthModal('login')">🔐 Login</button>
+            <button class="nav-button" onclick="openAuthModal('register')">✏️ Registrati</button>
+            <button class="nav-button" onclick="createEvent()">➕ Crea Evento</button>
+            <button class="nav-button" onclick="viewBookings()">📋 Prenotazioni</button>
+        </div>
+        <div class="hamburger" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Vivi la Notte.</h1>
+                <h2 class="hero-title">Scopri Eventi Ovunque.</h2>
+                <p class="hero-subtitle">La piattaforma premium per gli eventi notturni più esclusivi</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="smoothScroll('events')">🔍 Esplora Eventi</button>
+                    <button class="btn-secondary" onclick="smoothScroll('create')">🎉 Crea il Tuo Evento</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT YOU CAN DO -->
+        <section id="features">
+            <div class="section-title">Cosa Puoi Fare</div>
+            <div class="divider"></div>
+            <div class="features-grid">
+                <div class="feature-card scroll-fade">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Scopri Vicino a Te</h3>
+                    <p class="feature-description">Trova gli eventi più esclusivi nella tua posizione con geolocalizzazione real-time</p>
+                </div>
+                <div class="feature-card scroll-fade">
+                    <div class="feature-icon">🎟️</div>
+                    <h3 class="feature-title">Prenota Istantaneamente</h3>
+                    <p class="feature-description">Acquista il tuo biglietto in 1 click e ricevi un biglietto digitale vintage</p>
+                </div>
+                <div class="feature-card scroll-fade">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Esplora Global</h3>
+                    <p class="feature-description">Scopri eventi in 30+ paesi direttamente sulla nostra mappa interattiva</p>
+                </div>
+                <div class="feature-card scroll-fade">
+                    <div class="feature-icon">⭐</div>
+                    <h3 class="feature-title">Salva Preferiti</h3>
+                    <p class="feature-description">Salva i tuoi eventi preferiti e ricevi notifiche per date e countdown</p>
+                </div>
+                <div class="feature-card scroll-fade">
+                    <div class="feature-icon">🎉</div>
+                    <h3 class="feature-title">Crea il Tuo Evento</h3>
+                    <p class="feature-description">Organizza il tuo party e raggiungi migliaia di potenziali ospiti</p>
+                </div>
+                <div class="feature-card scroll-fade">
+                    <div class="feature-icon">🔥</div>
+                    <h3 class="feature-title">Trending & Hot</h3>
+                    <p class="feature-description">Accedi agli eventi più prenotati e agli ultimi trend della notte</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED EVENTS -->
+        <section id="events">
+            <div class="section-title">Eventi in Evidenza</div>
+            <div class="divider"></div>
+            <div class="slider-container">
+                <div class="events-slider" id="eventsSlider">
+                    <!-- Dinamicamente riempito -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section id="stats">
+            <div class="section-title">I Numeri di Neon Nights</div>
+            <div class="divider"></div>
+            <div class="stats-grid">
+                <div class="stat-card scroll-fade">
+                    <div class="stat-number" id="statEvents">10.000+</div>
+                    <div class="stat-label">Eventi Creati</div>
+                </div>
+                <div class="stat-card scroll-fade">
+                    <div class="stat-number" id="statBookings">50.000+</div>
+                    <div class="stat-label">Prenotazioni</div>
+                </div>
+                <div class="stat-card scroll-fade">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Paesi Coperti</div>
+                </div>
+                <div class="stat-card scroll-fade">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Soddisfazione Utenti</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonials">
+            <div class="section-title">Cosa Dicono Gli Utenti</div>
+            <div class="divider"></div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card scroll-fade">
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AD</div>
+                        <div class="author-info">
+                            <h4>Alessia D.</h4>
+                            <p>Milano, Italia</p>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"La miglior app per scoprire eventi notturni. L'interfaccia è bellissima e trovare feste vicino a me è diventato facilissimo!"</p>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="testimonial-card scroll-fade">
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>Marco C.</h4>
+                            <p>Roma, Italia</p>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Ho organizzato la mia prima festa e è stato un successo. I tools sono intuitivi e il design è spettacolare!"</p>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                <div class="testimonial-card scroll-fade">
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SV</div>
+                        <div class="author-info">
+                            <h4>Sofia V.</h4>
+                            <p>Berlino, Germania</p>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"Sono riuscita a trovare le migliori raves a Berlino in pochi secondi. È davvero il futuro degli eventi!"</p>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section id="categories">
+            <div class="section-title">Categoria di Eventi</div>
+            <div class="divider"></div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('Techno')">
+                    <div class="category-icon">🎧</div>
+                    <div class="category-name">Techno</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('EDM')">
+                    <div class="category-icon">🎵</div>
+                    <div class="category-name">EDM</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Hip Hop')">
+                    <div class="category-icon">🎤</div>
+                    <div class="category-name">Hip Hop</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Festival')">
+                    <div class="category-icon">🎪</div>
+                    <div class="category-name">Festival</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Beach Party')">
+                    <div class="category-icon">🏖️</div>
+                    <div class="category-name">Beach Party</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Underground')">
+                    <div class="category-icon">🕷️</div>
+                    <div class="category-name">Underground</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAP SECTION -->
+        <section id="map-section">
+            <div class="section-title">🌍 Scopri Eventi sulla Mappa</div>
+            <div class="divider"></div>
+            <div class="map-container">
+                <div class="map-filters">
+                    <input type="text" class="filter-input" placeholder="🔍 Ricerca città..." id="cityFilter">
+                    <input type="text" class="filter-input" placeholder="💰 Prezzo max..." id="priceFilter">
+                    <input type="date" class="filter-input" id="dateFilter">
+                    <select class="filter-input" id="categoryFilter">
+                        <option value="">📁 Tutte le categorie</option>
+                        <option value="Techno">Techno</option>
+                        <option value="EDM">EDM</option>
+                        <option value="Hip Hop">Hip Hop</option>
+                        <option value="Festival">Festival</option>
+                        <option value="Beach Party">Beach Party</option>
+                        <option value="Underground">Underground</option>
+                    </select>
+                </div>
+                <div id="map"></div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <div class="section-title">📞 Contatti</div>
+            <div class="divider"></div>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, rgba(88, 166, 255, 0.1), rgba(210, 153, 34, 0.05)); border: 1.5px solid #58a6ff; border-radius: 15px; padding: 2rem; text-align: center;">
+                    <h3 style="color: #58a6ff; font-size: 1.5rem; margin-bottom: 1rem;">Contattaci Direttamente</h3>
+                    <p style="color: #e6edf3; margin-bottom: 1.5rem; font-size: 0.95rem;">Hai domande? Vuoi collaborare con noi? Siamo sempre qui per aiutarti!</p>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="color: #d29922; font-weight: 600;">📧 Email: info@neon-nights.com</div>
+                        <div style="color: #79c0ff; font-weight: 600;">📱 Telefono: +39 123 456 7890</div>
+                        <div style="color: #ffa657; font-weight: 600;">📍 Sede: Milano, Italia</div>
+                    </div>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="https://instagram.com" target="_blank" style="background: linear-gradient(135deg, #d29922, #ffa657); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">📷 Instagram</a>
+                        <a href="https://twitter.com" target="_blank" style="background: linear-gradient(135deg, #58a6ff, #79c0ff); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">𝕏 Twitter</a>
+                        <a href="https://facebook.com" target="_blank" style="background: linear-gradient(135deg, #4fc3f7, #29b6f6); color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;">f Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background: linear-gradient(180deg, #0d1117, #161b22); border-top: 1px solid #58a6ff; padding: 2rem; margin-top: 4rem; text-align: center; color: #8b949e;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="margin-bottom: 1rem;">
+                <h3 style="color: #58a6ff; font-size: 1.2rem; margin-bottom: 0.5rem;">🎵 NEON NIGHTS</h3>
+                <p style="font-size: 0.9rem;">La piattaforma premium per gli eventi notturni più esclusivi</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem; font-size: 0.85rem;">
+                <div>
+                    <a href="#home" style="color: #58a6ff; text-decoration: none;">Home</a><br>
+                    <a href="#events" style="color: #79c0ff; text-decoration: none;">Eventi</a><br>
+                    <a href="#categories" style="color: #79c0ff; text-decoration: none;">Categorie</a>
+                </div>
+                <div>
+                    <a href="#contact" style="color: #58a6ff; text-decoration: none;">Contatti</a><br>
+                    <a href="javascript:openAuthModal('login')" style="color: #79c0ff; text-decoration: none;">Login</a><br>
+                    <a href="javascript:openAuthModal('register')" style="color: #79c0ff; text-decoration: none;">Registrati</a>
+                </div>
+                <div>
+                    <a href="javascript:createEvent()" style="color: #d29922; text-decoration: none;">Crea Evento</a><br>
+                    <a href="javascript:viewBookings()" style="color: #d29922; text-decoration: none;">Prenotazioni</a><br>
+                    <a href="#" style="color: #ffa657; text-decoration: none;">Privacy</a>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #58a6ff; padding-top: 1rem; margin-top: 1rem; color: #8b949e; font-size: 0.85rem;">
+                <p>&copy; 2026 Neon Nights. All rights reserved. | Design by Premium Night Events</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TICKET MODAL -->
+    <div class="ticket-modal" id="ticketModal">
+        <div class="ticket-container">
+            <button class="btn-close-ticket" onclick="closeTicketModal()">✕</button>
+            <div class="ticket-holes">
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+                <div class="hole"></div>
+            </div>
+            <div class="ticket-content">
+                <div class="ticket-header">
+                    <div class="ticket-title">🎫 BIGLIETTO</div>
+                    <div class="ticket-number" id="ticketNumber"></div>
+                </div>
+                <div class="ticket-info">
+                    <div class="ticket-info-row">
+                        <span>Evento:</span>
+                        <strong id="ticketEventName"></strong>
+                    </div>
+                    <div class="ticket-info-row">
+                        <span>Data:</span>
+                        <strong id="ticketEventDate"></strong>
+                    </div>
+                    <div class="ticket-info-row">
+                        <span>Luogo:</span>
+                        <strong id="ticketEventLocation"></strong>
+                    </div>
+                    <div class="ticket-info-row">
+                        <span>Prezzo:</span>
+                        <strong id="ticketEventPrice"></strong>
+                    </div>
+                </div>
+                <div class="ticket-qr">
+                    <div id="qrCode"></div>
+                </div>
+                <div class="ticket-footer">
+                    Mostra questo biglietto all'ingresso • Non è trasferibile
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXTERNAL SCRIPTS -->
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>
