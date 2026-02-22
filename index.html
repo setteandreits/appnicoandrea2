@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Manager - Premium Night Events Platform</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Montserrat:wght@600;700;900&display=swap" rel="stylesheet">
+    <title>Neon Nights - Concerti, Karaoke e Serate Live</title>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css">
     <link rel="stylesheet" href="./css/style.css">
@@ -13,18 +13,22 @@
     <!-- PARTICLES -->
     <div class="particles-container" id="particlesContainer"></div>
 
+    <!-- HIDDEN AUDIO PLAYER -->
+    <audio id="ambientAudio" loop></audio>
+
     <!-- NAVBAR -->
     <nav>
-        <div class="logo">🎵 NEON NIGHTS</div>
+        <div class="logo"><i class="fas fa-compact-disc"></i> NEON NIGHTS</div>
         <div class="nav-links">
             <a href="#home" class="nav-link">Home</a>
+            <a href="#nearbyEvents" class="nav-link"><i class="fas fa-map-marker-alt"></i> Vicino a Te</a>
             <a href="#events" class="nav-link">Eventi</a>
             <a href="#categories" class="nav-link">Categorie</a>
-            <a href="#contact" class="nav-link">Contatti</a>
-            <button class="nav-button" onclick="openAuthModal('login')">🔐 Login</button>
-            <button class="nav-button" onclick="openAuthModal('register')">✏️ Registrati</button>
-            <button class="nav-button" onclick="createEvent()">➕ Crea Evento</button>
-            <button class="nav-button" onclick="viewBookings()">📋 Prenotazioni</button>
+            <a href="#map-section" class="nav-link">Mappa</a>
+            <button class="nav-button" onclick="openAuthModal('login')"><i class="fas fa-user"></i> Login</button>
+            <button class="nav-button" onclick="openAuthModal('register')"><i class="fas fa-user-plus"></i> Registrati</button>
+            <button class="nav-button" onclick="createEvent()"><i class="fas fa-plus"></i> Crea Evento</button>
+            <button id="audioToggle" class="audio-toggle" onclick="audioManager.toggle()" title="Toggle Musica Ambient">🔊</button>
         </div>
         <div class="hamburger" onclick="toggleMobileMenu()">
             <span></span>
@@ -37,12 +41,26 @@
         <!-- HERO SECTION -->
         <section class="hero" id="home">
             <div class="hero-content">
-                <h1 class="hero-title">Vivi la Notte.</h1>
-                <h2 class="hero-title">Scopri Eventi Ovunque.</h2>
-                <p class="hero-subtitle">La piattaforma premium per gli eventi notturni più esclusivi</p>
+                <h1 class="hero-title">Vivi la Musica.</h1>
+                <h2 class="hero-title">Scopri Concerti e Serate.</h2>
+                <p class="hero-subtitle">I migliori concerti, serate DJ, karaoke e live music dove vuoi</p>
                 <div class="hero-buttons">
-                    <button class="btn-primary" onclick="smoothScroll('events')">🔍 Esplora Eventi</button>
-                    <button class="btn-secondary" onclick="smoothScroll('create')">🎉 Crea il Tuo Evento</button>
+                    <button class="btn-primary" onclick="smoothScroll('events')"><i class="fas fa-play"></i> Esplora Eventi</button>
+                    <button class="btn-secondary" onclick="smoothScroll('create')"><i class="fas fa-sparkles"></i> Crea il Tuo Evento</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTI VICINO A TE -->
+        <section id="nearbyEvents" class="nearby-section">
+            <div id="nearbyEventsSection">
+                <div class="section-title">
+                    <i class="fas fa-map-marker-alt"></i> Eventi Vicino a Te
+                </div>
+                <div id="nearbyEventsGrid" class="nearby-events-grid">
+                    <div style="text-align: center; color: #333; grid-column: 1/-1; padding: 2rem;">
+                        <i class="fas fa-spinner fa-spin"></i> Rilevamento della tua posizione...
+                    </div>
                 </div>
             </div>
         </section>
@@ -53,35 +71,48 @@
             <div class="divider"></div>
             <div class="features-grid">
                 <div class="feature-card scroll-fade">
-                    <div class="feature-icon">🔍</div>
-                    <h3 class="feature-title">Scopri Vicino a Te</h3>
-                    <p class="feature-description">Trova gli eventi più esclusivi nella tua posizione con geolocalizzazione real-time</p>
+                    <div class="feature-icon">🎤</div>
+                    <h3 class="feature-title">Scopri Concerti Vicino a Te</h3>
+                    <p class="feature-description">Trova i migliori concerti e serate nella tua posizione con geolocalizzazione real-time</p>
                 </div>
                 <div class="feature-card scroll-fade">
                     <div class="feature-icon">🎟️</div>
-                    <h3 class="feature-title">Prenota Istantaneamente</h3>
-                    <p class="feature-description">Acquista il tuo biglietto in 1 click e ricevi un biglietto digitale vintage</p>
+                    <h3 class="feature-title">Prenota il Tuo Biglietto</h3>
+                    <p class="feature-description">Acquista il tuo biglietto in 1 click e accedi all'evento con il tuo ticket digitale</p>
                 </div>
                 <div class="feature-card scroll-fade">
                     <div class="feature-icon">🌍</div>
-                    <h3 class="feature-title">Esplora Global</h3>
-                    <p class="feature-description">Scopri eventi in 30+ paesi direttamente sulla nostra mappa interattiva</p>
+                    <h3 class="feature-title">Esplora Concerti Mondiali</h3>
+                    <p class="feature-description">Scopri concerti e serate in 30+ paesi direttamente sulla nostra mappa interattiva</p>
                 </div>
                 <div class="feature-card scroll-fade">
                     <div class="feature-icon">⭐</div>
-                    <h3 class="feature-title">Salva Preferiti</h3>
-                    <p class="feature-description">Salva i tuoi eventi preferiti e ricevi notifiche per date e countdown</p>
+                    <h3 class="feature-title">Salva i Tuoi Concerti Preferiti</h3>
+                    <p class="feature-description">Salva le serate che non vuoi perdere e ricevi notifiche per le prossime date</p>
                 </div>
                 <div class="feature-card scroll-fade">
-                    <div class="feature-icon">🎉</div>
-                    <h3 class="feature-title">Crea il Tuo Evento</h3>
-                    <p class="feature-description">Organizza il tuo party e raggiungi migliaia di potenziali ospiti</p>
+                    <div class="feature-icon">🎸</div>
+                    <h3 class="feature-title">Organizza la Tua Serata</h3>
+                    <p class="feature-description">Crea il tuo evento musicale e raggiungi migliaia di potenziali ospiti</p>
                 </div>
                 <div class="feature-card scroll-fade">
                     <div class="feature-icon">🔥</div>
-                    <h3 class="feature-title">Trending & Hot</h3>
+                    <h3 class="feature-title">Concerti Trending</h3>
                     <p class="feature-description">Accedi agli eventi più prenotati e agli ultimi trend della notte</p>
                 </div>
+            </div>
+        </section>
+
+        <!-- RICERCA PRINCIPALE -->
+        <section id="search" class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="eventSearch" 
+                    placeholder="🔍 Cerca per nome evento, locale, città o genere..."
+                    autocomplete="off"
+                >
+                <div id="searchResults"></div>
             </div>
         </section>
 
@@ -166,29 +197,44 @@
             <div class="section-title">Categoria di Eventi</div>
             <div class="divider"></div>
             <div class="categories-grid">
-                <div class="category-card" onclick="filterByCategory('Techno')">
-                    <div class="category-icon">🎧</div>
-                    <div class="category-name">Techno</div>
-                </div>
-                <div class="category-card" onclick="filterByCategory('EDM')">
-                    <div class="category-icon">🎵</div>
-                    <div class="category-name">EDM</div>
-                </div>
-                <div class="category-card" onclick="filterByCategory('Hip Hop')">
+                <div class="category-card" onclick="filterByCategory('Concerto')">
                     <div class="category-icon">🎤</div>
-                    <div class="category-name">Hip Hop</div>
+                    <div class="category-name">Concerti</div>
                 </div>
-                <div class="category-card" onclick="filterByCategory('Festival')">
-                    <div class="category-icon">🎪</div>
-                    <div class="category-name">Festival</div>
+                <div class="category-card" onclick="filterByCategory('Karaoke')">
+                    <div class="category-icon">🎵</div>
+                    <div class="category-name">Karaoke</div>
                 </div>
-                <div class="category-card" onclick="filterByCategory('Beach Party')">
-                    <div class="category-icon">🏖️</div>
-                    <div class="category-name">Beach Party</div>
+                <div class="category-card" onclick="filterByCategory('Serata DJ')">
+                    <div class="category-icon">🎧</div>
+                    <div class="category-name">Serate DJ</div>
                 </div>
-                <div class="category-card" onclick="filterByCategory('Underground')">
-                    <div class="category-icon">🕷️</div>
-                    <div class="category-name">Underground</div>
+                <div class="category-card" onclick="filterByCategory('Live Music')">
+                    <div class="category-icon">🎸</div>
+                    <div class="category-name">Live Music</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Jazz')">
+                    <div class="category-icon">🎺</div>
+                    <div class="category-name">Jazz</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Open Mic')">
+                    <div class="category-icon">🎙️</div>
+                    <div class="category-name">Open Mic</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- I MIEI PREFERITI -->
+        <section id="favorites" class="favorites-section">
+            <div id="favoritesSection">
+                <div class="section-title">
+                    <i class="fas fa-heart"></i> I Miei Preferiti
+                </div>
+                <div class="divider"></div>
+                <div class="favorites-grid" id="favoritesList">
+                    <div class="empty-state">
+                        Nessun evento salvato ancora. Aggiungi i tuoi preferiti! ❤️
+                    </div>
                 </div>
             </div>
         </section>
@@ -204,12 +250,12 @@
                     <input type="date" class="filter-input" id="dateFilter">
                     <select class="filter-input" id="categoryFilter">
                         <option value="">📁 Tutte le categorie</option>
-                        <option value="Techno">Techno</option>
-                        <option value="EDM">EDM</option>
-                        <option value="Hip Hop">Hip Hop</option>
-                        <option value="Festival">Festival</option>
-                        <option value="Beach Party">Beach Party</option>
-                        <option value="Underground">Underground</option>
+                        <option value="Concerto">Concerto</option>
+                        <option value="Karaoke">Karaoke</option>
+                        <option value="Serata DJ">Serata DJ</option>
+                        <option value="Live Music">Live Music</option>
+                        <option value="Jazz">Jazz</option>
+                        <option value="Open Mic">Open Mic</option>
                     </select>
                 </div>
                 <div id="map"></div>
@@ -244,12 +290,12 @@
         <div style="max-width: 1200px; margin: 0 auto;">
             <div style="margin-bottom: 1rem;">
                 <h3 style="color: #58a6ff; font-size: 1.2rem; margin-bottom: 0.5rem;">🎵 NEON NIGHTS</h3>
-                <p style="font-size: 0.9rem;">La piattaforma premium per gli eventi notturni più esclusivi</p>
+                <p style="font-size: 0.9rem;">La piattaforma per concerti, karaoke e serate live più esclusivi</p>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem; font-size: 0.85rem;">
                 <div>
                     <a href="#home" style="color: #58a6ff; text-decoration: none;">Home</a><br>
-                    <a href="#events" style="color: #79c0ff; text-decoration: none;">Eventi</a><br>
+                    <a href="#events" style="color: #79c0ff; text-decoration: none;">Concerti</a><br>
                     <a href="#categories" style="color: #79c0ff; text-decoration: none;">Categorie</a>
                 </div>
                 <div>

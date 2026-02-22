@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Nights - Premium Event Discovery Platform</title>
+    <meta name="description" content="Scopri i migliori eventi notturni nel mondo. Musica live, DJ internazionali, festival esclusivi.">
+    
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STYLESHEETS                                                 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <link rel="stylesheet" href="./css/style-premium.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.3/leaflet.min.css">
+    
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- FAVICON & METADATA                                          -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%2358a6ff'>♫</text></svg>">
+    <meta property="og:title" content="Neon Nights - Premium Event Discovery">
+    <meta property="og:description" content="Scopri i migliori eventi notturni nel mondo">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#58a6ff">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- NAVBAR PREMIUM -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="navbar-logo">
+        <i class="fas fa-compact-disc"></i> Neon Nights
+    </div>
+    <div class="nav-links">
+        <span class="nav-link" onclick="smoothScroll('nearbyEvents')"><i class="fas fa-map-marker-alt"></i> Vicino a Te</span>
+        <span class="nav-link" onclick="smoothScroll('events')"><i class="fas fa-music"></i> Eventi</span>
+        <span class="nav-link" onclick="smoothScroll('map')"><i class="fas fa-globe"></i> Mappa</span>
+        <span class="nav-link" onclick="openAuthModal('login')"><i class="fas fa-user"></i> Accedi</span>
+        <button id="audioToggle" title="Toggle Ambient Music">🔊</button>
+    </div>
+    <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- HIDDEN AUDIO PLAYER -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<audio id="ambientAudio" loop></audio>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- HERO SECTION - IMMERSIVE ENTRY -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>La Tua Prossima Notte Indimenticabile</h1>
+        <p>Scopri i migliori eventi notturni, locali esclusivi e festival internazionali. Musica dal vivo, DJ leggendari, esperienze immersive.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="smoothScroll('nearbyEvents')">
+                <i class="fas fa-compass"></i> Scopri Vicino a Te
+            </button>
+            <button class="btn-secondary" onclick="smoothScroll('search')">
+                <i class="fas fa-search"></i> Cerca Evento
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- RICERCA PRINCIPALE -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section id="search" class="section">
+    <div class="search-container">
+        <input 
+            type="text" 
+            id="eventSearch" 
+            placeholder="🔍 Cerca per nome evento, locale, città o genere..."
+            autocomplete="off"
+        >
+        <div id="searchResults"></div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- EVENTI VICINO A TE (GEOLOCALIZZAZIONE) -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section id="nearbyEvents" class="section">
+    <div id="nearbyEventsSection">
+        <div class="section-title">
+            <i class="fas fa-compass"></i> Localizzazione in corso...
+        </div>
+        <p style="text-align: center; color: var(--text-secondary);">
+            <i class="fas fa-spinner fa-spin"></i> Rilevamento della tua posizione...
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- MAIN EVENTS SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section id="events" class="section">
+    <div class="section-title">
+        <i class="fas fa-fire"></i> Eventi in Primo Piano
+    </div>
+    <div class="divider"></div>
+    <div id="eventsSlider"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- I MIEI PREFERITI -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section id="favorites" class="section">
+    <div id="favoritesSection">
+        <div class="section-title">
+            <i class="fas fa-heart"></i> I Miei Preferiti
+        </div>
+        <div class="divider"></div>
+        <p style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+            Nessun evento salvato ancora. Aggiungi i tuoi preferiti con il pulsante del cuore! ♥
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- STATISTICHE -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section id="stats" class="section">
+    <div class="stat scroll-fade">
+        <div class="stat-number" id="statEvents">0</div>
+        <div class="stat-label">
+            <i class="fas fa-music"></i> Eventi Disponibili
+        </div>
+    </div>
+    <div class="stat scroll-fade">
+        <div class="stat-number" id="statBookings">0</div>
+        <div class="stat-label">
+            <i class="fas fa-ticket-alt"></i> Prenotazioni Effettuate
+        </div>
+    </div>
+    <div class="stat scroll-fade">
+        <div class="stat-number">150+</div>
+        <div class="stat-label">
+            <i class="fas fa-globe"></i> Città nel Mondo
+        </div>
+    </div>
+    <div class="stat scroll-fade">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">
+            <i class="fas fa-headphones"></i> Supporto Disponibile
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- MAPPA INTERATTIVA -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section id="map-section" class="section">
+    <div class="section-title">
+        <i class="fas fa-globe"></i> Scopri sulla Mappa
+    </div>
+    <div class="divider"></div>
+    <div id="map"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- FEATURES SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section class="section scroll-fade">
+    <div class="section-title">
+        <i class="fas fa-sparkles"></i> Perché Scegliere Neon Nights
+    </div>
+    <div class="divider"></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+        
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #58a6ff, #79c0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-map-location-dot"></i>
+            </div>
+            <h3>Geolocalizzazione Smart</h3>
+            <p>Scopri automaticamente gli eventi più vicini a te con precisione GPS</p>
+        </div>
+
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #d29922, #ffa657); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h3>Sistema Preferiti</h3>
+            <p>Salva i tuoi eventi preferiti e ritrovali facilmente in qualsiasi momento</p>
+        </div>
+
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #3fb950, #56d364); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-music"></i>
+            </div>
+            <h3>Musica Ambient</h3>
+            <p>Ascolta musica ambient club rilassante mentre esplori gli eventi</p>
+        </div>
+
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #58a6ff, #d29922); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>Ricerca Avanzata</h3>
+            <p>Trova eventi per nome, luogo, genere musicale o distanza da te</p>
+        </div>
+
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #79c0ff, #ffa657); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-qrcode"></i>
+            </div>
+            <h3>Biglietti Digitali</h3>
+            <p>Ricevi istantaneamente il tuo biglietto con codice QR verificabile</p>
+        </div>
+
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #d29922, #3fb950); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-globe"></i>
+            </div>
+            <h3>Mondiale</h3>
+            <p>Accedi agli eventi più esclusivi in 150+ città nel mondo</p>
+        </div>
+
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #ff7b72, #d29922); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-mobile-screen"></i>
+            </div>
+            <h3>Mobile Ottimizzato</h3>
+            <p>Interfaccia fluida e responsiva, perfetta su qualsiasi dispositivo</p>
+        </div>
+
+        <div style="background: rgba(22, 27, 34, 0.5); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s ease;">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #56d364, #3fb950); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h3>Supporto 24/7</h3>
+            <p>Chat dal vivo e supporto email sempre disponibili per aiutarti</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- CTA SECTION -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<section style="text-align: center; padding: 4rem 2rem; background: rgba(88, 166, 255, 0.1); border-top: 1px solid rgba(88, 166, 255, 0.2);" class="scroll-fade">
+    <h2 style="margin-bottom: 1rem;">Pronto per la Tua Prossima Avventura?</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 2rem; color: var(--text-secondary);">
+        Crea un account gratuito e inizia a scoprire gli eventi più esclusivi del mondo.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" onclick="openAuthModal('register')" style="padding: 14px 32px; font-size: 1rem;">
+            <i class="fas fa-user-plus"></i> Crea Account Gratis
+        </button>
+        <button class="btn-secondary" onclick="createEvent()" style="padding: 14px 32px; font-size: 1rem;">
+            <i class="fas fa-plus"></i> Crea Evento
+        </button>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<footer style="background: rgba(13, 17, 23, 0.8); border-top: 1px solid rgba(88, 166, 255, 0.2); padding: 3rem 2rem; text-align: center;">
+    <div style="max-width: 1400px; margin: 0 auto;">
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem; text-align: left;">
+            
+            <div>
+                <h4 style="color: var(--primary-light); margin-bottom: 1rem;">
+                    <i class="fas fa-compact-disc"></i> Neon Nights
+                </h4>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    La piattaforma premium per scoprire i migliori eventi notturni nel mondo. 
+                    Musica live, DJ internazionali, esperienze indimenticabili.
+                </p>
+            </div>
+
+            <div>
+                <h4 style="color: var(--primary-light); margin-bottom: 1rem;">Link Veloci</h4>
+                <ul style="list-style: none;">
+                    <li><a href="#" onclick="smoothScroll('events')" style="color: var(--text-secondary); font-size: 0.9rem;">Eventi Popolari</a></li>
+                    <li><a href="#" onclick="smoothScroll('map')" style="color: var(--text-secondary); font-size: 0.9rem;">Mappa Mondiale</a></li>
+                    <li><a href="#" onclick="openAuthModal('login')" style="color: var(--text-secondary); font-size: 0.9rem;">Il Mio Account</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.9rem;">Contatti</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="color: var(--primary-light); margin-bottom: 1rem;">Informazioni</h4>
+                <ul style="list-style: none;">
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.9rem;">Termini di Servizio</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.9rem;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.9rem;">Cookie Policy</a></li>
+                    <li><a href="#" style="color: var(--text-secondary); font-size: 0.9rem;">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="color: var(--primary-light); margin-bottom: 1rem;">Seguici</h4>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(88, 166, 255, 0.2); border: 1px solid var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-light);">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(88, 166, 255, 0.2); border: 1px solid var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-light);">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(88, 166, 255, 0.2); border: 1px solid var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-light);">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; background: rgba(88, 166, 255, 0.2); border: 1px solid var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-light);">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="border-top: 1px solid rgba(88, 166, 255, 0.2); padding-top: 2rem; text-align: center;">
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                &copy; 2026 Neon Nights. Tutti i diritti riservati. 
+                <span style="display: block; margin-top: 1rem;">
+                    Fatto con <span style="color: var(--red-accent);">♥</span> per gli amanti della musica notturna.
+                </span>
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- TICKET MODAL -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<div id="ticketModal">
+    <div class="ticket-container">
+        <div class="ticket-header">
+            <div class="ticket-number" id="ticketNumber">TICKET #XXXXXX</div>
+            <div class="ticket-event-name" id="ticketEventName">Nome Evento</div>
+        </div>
+
+        <div class="ticket-details">
+            <div class="ticket-detail-row">
+                <span class="ticket-detail-label"><i class="fas fa-calendar-alt"></i> Data</span>
+                <span class="ticket-detail-value" id="ticketEventDate">00/00/0000</span>
+            </div>
+            <div class="ticket-detail-row">
+                <span class="ticket-detail-label"><i class="fas fa-map-pin"></i> Luogo</span>
+                <span class="ticket-detail-value" id="ticketEventLocation">Località</span>
+            </div>
+            <div class="ticket-detail-row">
+                <span class="ticket-detail-label"><i class="fas fa-euro-sign"></i> Prezzo</span>
+                <span class="ticket-detail-value" id="ticketEventPrice">€00</span>
+            </div>
+        </div>
+
+        <div id="qrCode" style="text-align: center;"></div>
+
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">
+            <i class="fas fa-info-circle"></i> Mostra questo codice QR all'ingresso
+        </p>
+
+        <button class="btn-primary" onclick="closeTicketModal()" style="width: 100%;">
+            <i class="fas fa-check"></i> Chiudi Biglietto
+        </button>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- EXTERNAL LIBRARIES -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.3/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!-- MAIN SCRIPT -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<script src="./js/script-premium.js"></script>
+
+</body>
+</html>
